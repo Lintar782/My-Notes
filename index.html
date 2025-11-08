@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 My Notes App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">📝 My Notes</div>
+        <div class="controls">
+            <input type="text" id="search-input" placeholder="Cari Catatan (Judul/Isi)...">
+            <select id="sort-select">
+                <option value="latest">Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="title-asc">Judul (A-Z)</option>
+            </select>
+            <button id="theme-toggle" title="Ganti Mode Gelap/Terang">
+                <span class="icon">☀️</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <aside class="sidebar">
+            <section class="add-note-section">
+                <h3>Tambah Catatan Baru</h3>
+                <form id="note-form">
+                    <input type="text" id="note-title" placeholder="Judul Catatan" required>
+                    <textarea id="note-content" placeholder="Isi catatan..." required></textarea>
+                    <input type="text" id="note-tags" placeholder="Tags (pisahkan dengan koma: kerja, ide)">
+                    <button type="submit" class="cta-button">Tambah Catatan</button>
+                </form>
+            </section>
+
+            <section class="tag-filter-section">
+                <h3>Filter Berdasarkan Tags</h3>
+                <div id="tag-list" class="tag-list">
+                    <button class="tag-filter-btn active" data-tag="">Semua Catatan</button>
+                    </div>
+            </section>
+        </aside>
+
+        <section class="notes-display">
+            <div id="notes-container" class="notes-grid">
+                </div>
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>Belum ada catatan. Mulai tulis catatan pertamamu!</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Edit Catatan</h3>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="edit-title" placeholder="Judul Catatan" required>
+                <textarea id="edit-content" placeholder="Isi catatan..." required></textarea>
+                <input type="text" id="edit-tags" placeholder="Tags (pisahkan dengan koma: kerja, ide)">
+                <button type="submit" class="cta-button">Simpan Perubahan</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 My Notes App. Dibuat dengan ❤️ HTML, CSS, dan JavaScript Murni.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
